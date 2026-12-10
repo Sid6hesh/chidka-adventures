@@ -2,7 +2,7 @@
 # 🎮 Chidka Adventures : **Chidka Adventures** is a 2D platformer adventure game inspired by classic games like Super Mario. Built using AI-assisted development and vibe coding with Google Antigravity, the game combines physics-based mechanics, creative level design, and exciting platforming challenges.  
 ### ✨ Features
 - **4 Playable Characters:** Choose from four different characters.
-- **4 Unique Maps:** Explore different environments and platforming worlds.
+- **5 Unique Maps:** Explore different environments and platforming worlds.
 - **Physics-Based Gameplay:** Realistic movement, jumping, gravity, and collision mechanics.
 - **Platforming Challenges:** Navigate obstacles, explore levels, and overcome challenges.
 - **Game Design:** Classic platformer experience with a unique identity.
