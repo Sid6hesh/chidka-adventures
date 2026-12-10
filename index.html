@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Chidka Adventures</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <!-- SCREENS -->
+    <div id="screen-main-menu" class="screen active">
+      <div class="menu-bg-canvas-wrapper">
+        <canvas id="menu-bg-canvas"></canvas>
+      </div>
+      <div class="menu-content">
+        <div class="game-logo">
+          <div class="logo-main">CHIDKA</div>
+          <div class="logo-sub">ADVENTURES</div>
+          <div class="logo-star star1">★</div>
+          <div class="logo-star star2">✦</div>
+          <div class="logo-star star3">★</div>
+        </div>
+        <nav class="main-nav">
+          <button class="menu-btn" id="btn-play">▶ PLAY</button>
+          <button class="menu-btn" id="btn-how-to-play">📖 HOW TO PLAY</button>
+          <button class="menu-btn" id="btn-settings">⚙ SETTINGS</button>
+          <button class="menu-btn" id="btn-credits">★ CREDITS</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY -->
+    <div id="screen-how-to-play" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" id="htp-back">← BACK</button>
+        <h2>HOW TO PLAY</h2>
+        <button class="skip-btn" id="htp-skip">SKIP →</button>
+      </div>
+      <div class="htp-content">
+        <div class="htp-tabs">
+          <button class="htp-tab active" data-tab="controls">CONTROLS</button>
+          <button class="htp-tab" data-tab="gameplay">GAMEPLAY</button>
+          <button class="htp-tab" data-tab="powerups">POWER-UPS</button>
+          <button class="htp-tab" data-tab="tips">TIPS</button>
+        </div>
+        <div class="htp-panels">
+          <div class="htp-panel active" id="tab-controls">
+            <div class="controls-grid">
+              <div class="control-section">
+                <h3>⌨ KEYBOARD</h3>
+                <div class="key-row"><span class="key">A</span><span class="key">D</span> or <span class="key">←</span><span class="key">→</span> Move</div>
+                <div class="key-row"><span class="key">SPACE</span> or <span class="key">W</span> or <span class="key">↑</span> Jump</div>
+                <div class="key-row"><span class="key">SHIFT</span> Run</div>
+                <div class="key-row"><span class="key">↓</span> or <span class="key">S</span> Crouch</div>
+                <div class="key-row"><span class="key">P</span> or <span class="key">ESC</span> Pause</div>
+              </div>
+              <div class="control-section">
+                <h3>📱 MOBILE</h3>
+                <div class="mobile-ctrl-preview">
+                  <div class="mc-dpad">
+                    <div class="mc-btn mc-left">◀</div>
+                    <div class="mc-btn mc-right">▶</div>
+                  </div>
+                  <div class="mc-actions">
+                    <div class="mc-btn mc-jump">JUMP</div>
+                    <div class="mc-btn mc-run">RUN</div>
+                  </div>
+                </div>
+                <p class="control-note">On-screen buttons appear during gameplay on touch devices</p>
+              </div>
+            </div>
+            <div class="demo-canvas-wrapper">
+              <canvas id="htp-demo-canvas" width="600" height="160" style="width:100%;height:auto;"></canvas>
+              <p class="demo-hint">↑ Interactive Demo - Watch and learn the controls!</p>
+            </div>
+          </div>
+          <div class="htp-panel" id="tab-gameplay">
+            <div class="gameplay-cards">
+              <div class="gp-card"><div class="gp-icon">🏃</div><h4>MOVE &amp; JUMP</h4><p>Run across platforms and jump over gaps. Hold jump for higher jumps. You have coyote time — briefly jump after walking off a ledge!</p></div>
+              <div class="gp-card"><div class="gp-icon">👟</div><h4>STOMP ENEMIES</h4><p>Jump on top of enemies to defeat them. Land on their heads to stomp. Touching their sides damages you!</p></div>
+              <div class="gp-card"><div class="gp-icon">💎</div><h4>COLLECT GEMS</h4><p>Collect shining gems scattered across levels to increase your score. Some are hidden in secret areas!</p></div>
+              <div class="gp-card"><div class="gp-icon">🏁</div><h4>REACH THE GOAL</h4><p>Each level ends at the Goal Flag. Touch it to complete the level and advance!</p></div>
+              <div class="gp-card"><div class="gp-icon">⭐</div><h4>CHECKPOINTS</h4><p>Touch glowing checkpoint stars to save your progress. If you die, you respawn at the last checkpoint!</p></div>
+              <div class="gp-card"><div class="gp-icon">❤</div><h4>LIVES &amp; HEALTH</h4><p>You start with 3 lives. Lose them all and it's game over. Collect hearts to restore health!</p></div>
+            </div>
+          </div>
+          <div class="htp-panel" id="tab-powerups">
+            <div class="powerup-cards">
+              <div class="pu-card"><div class="pu-icon speed">⚡</div><h4>SPEED BOOST</h4><p>Temporarily doubles your movement speed. Great for rushing through tight sections!</p></div>
+              <div class="pu-card"><div class="pu-icon shield">🛡</div><h4>SHIELD</h4><p>Absorbs one hit of damage. The shield glows around you while active.</p></div>
+              <div class="pu-card"><div class="pu-icon jump">🔵</div><h4>DOUBLE JUMP</h4><p>Allows one extra jump while in the air. Reach platforms that seem impossible!</p></div>
+              <div class="pu-card"><div class="pu-icon invincible">✨</div><h4>STAR POWER</h4><p>Brief invincibility! Enemies run from you and you can walk through them!</p></div>
+            </div>
+          </div>
+          <div class="htp-panel" id="tab-tips">
+            <div class="tips-list">
+              <div class="tip"><span class="tip-num">1</span><p>Look for hidden platforms above — some paths are completely secret!</p></div>
+              <div class="tip"><span class="tip-num">2</span><p>Stomp enemies from above. Never walk into them from the side.</p></div>
+              <div class="tip"><span class="tip-num">3</span><p>Moving platforms follow set paths — time your jumps carefully.</p></div>
+              <div class="tip"><span class="tip-num">4</span><p>Checkpoints save progress even if you die. Find them all!</p></div>
+              <div class="tip"><span class="tip-num">5</span><p>Power-ups have limited duration — use them wisely!</p></div>
+              <div class="tip"><span class="tip-num">6</span><p>Levels get harder as you progress. Level 10 is a real challenge!</p></div>
+              <div class="tip"><span class="tip-num">7</span><p>Each character has a unique feel. Try them all and find your favorite.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER SELECT -->
+    <div id="screen-char-select" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" id="char-back">← BACK</button>
+        <h2>CHOOSE YOUR CHARACTER</h2>
+      </div>
+      <div class="char-grid">
+        <div class="char-card" data-char="happy">
+          <canvas class="char-preview-canvas" width="120" height="160" data-char="happy"></canvas>
+          <div class="char-name">HAPPY</div>
+          <div class="char-desc">Joyful &amp; Energetic</div>
+          <div class="char-trait">⚡ Bouncy Jumps</div>
+        </div>
+        <div class="char-card" data-char="chidka">
+          <canvas class="char-preview-canvas" width="120" height="160" data-char="chidka"></canvas>
+          <div class="char-name">CHIDKA</div>
+          <div class="char-desc">Strong &amp; Fearless</div>
+          <div class="char-trait">💪 Powerful Stomp</div>
+        </div>
+        <div class="char-card" data-char="laila">
+          <canvas class="char-preview-canvas" width="120" height="160" data-char="laila"></canvas>
+          <div class="char-name">LAILA</div>
+          <div class="char-desc">Clever &amp; Agile</div>
+          <div class="char-trait">🏃 Extra Speed</div>
+        </div>
+        <div class="char-card" data-char="aaku">
+          <canvas class="char-preview-canvas" width="120" height="160" data-char="aaku"></canvas>
+          <div class="char-name">AAKU</div>
+          <div class="char-desc">Bold &amp; Mischievous</div>
+          <div class="char-trait">🔵 Double Jump</div>
+        </div>
+      </div>
+      <button class="confirm-btn" id="char-confirm" disabled>SELECT CHARACTER</button>
+    </div>
+
+    <!-- MAP SELECT -->
+    <div id="screen-map-select" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" id="map-back">← BACK</button>
+        <h2>CHOOSE YOUR WORLD</h2>
+      </div>
+      <div class="map-grid" id="map-grid"></div>
+      <button class="confirm-btn" id="map-confirm" disabled>ENTER WORLD</button>
+    </div>
+
+    <!-- LEVEL SELECT -->
+    <div id="screen-level-select" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" id="level-back">← BACK</button>
+        <h2 id="level-select-title">SELECT LEVEL</h2>
+      </div>
+      <div class="level-grid" id="level-grid"></div>
+      <button class="confirm-btn" id="level-confirm" disabled>START LEVEL</button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="screen-game" class="screen">
+      <canvas id="game-canvas"></canvas>
+      <!-- Mobile Controls -->
+      <div id="mobile-controls">
+        <div id="mc-left-btn" class="mc-touch-btn">◀</div>
+        <div id="mc-right-btn" class="mc-touch-btn">▶</div>
+        <div id="mc-jump-btn" class="mc-touch-btn mc-jump-touch">↑</div>
+        <div id="mc-run-btn" class="mc-touch-btn mc-run-touch">RUN</div>
+      </div>
+    </div>
+
+    <!-- PAUSE MENU -->
+    <div id="screen-pause" class="screen overlay-screen" style="display:none">
+      <div class="pause-box">
+        <h2>PAUSED</h2>
+        <button class="menu-btn" id="pause-resume">▶ RESUME</button>
+        <button class="menu-btn" id="pause-restart">↺ RESTART LEVEL</button>
+        <button class="menu-btn" id="pause-howto">📖 HOW TO PLAY</button>
+        <button class="menu-btn" id="pause-settings">⚙ SETTINGS</button>
+        <button class="menu-btn" id="pause-map">🗺 MAP SELECT</button>
+        <button class="menu-btn" id="pause-main">🏠 MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE -->
+    <div id="screen-level-complete" class="screen overlay-screen" style="display:none">
+      <div class="complete-box">
+        <div class="complete-title">LEVEL COMPLETE!</div>
+        <div class="complete-stars" id="complete-stars"></div>
+        <div class="complete-stats">
+          <div class="stat-row"><span>SCORE</span><span id="complete-score">0</span></div>
+          <div class="stat-row"><span>GEMS</span><span id="complete-gems">0</span></div>
+          <div class="stat-row"><span>TIME</span><span id="complete-time">0:00</span></div>
+        </div>
+        <div class="complete-btns">
+          <button class="menu-btn" id="complete-replay">↺ REPLAY</button>
+          <button class="menu-btn" id="complete-next">NEXT LEVEL ▶</button>
+          <button class="menu-btn" id="complete-map">🗺 MAP SELECT</button>
+          <button class="menu-btn" id="complete-menu">🏠 MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="screen-game-over" class="screen overlay-screen" style="display:none">
+      <div class="gameover-box">
+        <div class="gameover-title">GAME OVER</div>
+        <div class="gameover-score">SCORE: <span id="gameover-score">0</span></div>
+        <button class="menu-btn" id="gameover-retry">↺ TRY AGAIN</button>
+        <button class="menu-btn" id="gameover-map">🗺 MAP SELECT</button>
+        <button class="menu-btn" id="gameover-menu">🏠 MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="screen-settings" class="screen overlay-screen" style="display:none">
+      <div class="settings-box">
+        <h2>SETTINGS</h2>
+        <div class="setting-row">
+          <label>MUSIC VOLUME</label>
+          <input type="range" id="music-vol" min="0" max="100" value="70" />
+          <span id="music-vol-display">70%</span>
+        </div>
+        <div class="setting-row">
+          <label>SFX VOLUME</label>
+          <input type="range" id="sfx-vol" min="0" max="100" value="80" />
+          <span id="sfx-vol-display">80%</span>
+        </div>
+        <div class="setting-row">
+          <label>FULLSCREEN</label>
+          <button class="toggle-btn" id="fullscreen-btn">OFF</button>
+        </div>
+        <div class="setting-row">
+          <label>RESET PROGRESS</label>
+          <button class="danger-btn" id="reset-progress">RESET</button>
+        </div>
+        <button class="confirm-btn" id="settings-close">CLOSE</button>
+      </div>
+    </div>
+
+    <!-- CREDITS -->
+    <div id="screen-credits" class="screen overlay-screen" style="display:none">
+      <div class="credits-box">
+        <h2>CREDITS</h2>
+        <div class="credits-content">
+          <p><strong>CHIDKA ADVENTURES</strong></p>
+          <p>An original platformer adventure</p>
+          <br/>
+          <p>Characters: Happy, Chidka, Laila, Aaku</p>
+          <p>Worlds: Green Valley, Crystal Cave, Sky Islands, Desert Ruins, Lava Fortress</p>
+          <br/>
+          <p>Built with HTML5 Canvas &amp; Vanilla JavaScript</p>
+          <p>All assets are original creations</p>
+          <br/>
+          <p>♪ Audio generated procedurally</p>
+        </div>
+        <button class="confirm-btn" id="credits-close">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/leveldata.js"></script>
+  <script src="js/levelloader.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
